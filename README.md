@@ -1,5 +1,5 @@
 <div align="center">
-
+  
 <img src="assets/ui/hero-note.svg" width="100%" alt="Dipanshu Batra · Backend Engineer · Java &amp; Spring Boot · Distributed Systems"/>
 
 <br/>

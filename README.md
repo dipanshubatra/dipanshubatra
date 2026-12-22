@@ -41,15 +41,15 @@
 
 <div align="center">
 
-<a href="https://martnova.vercel.app/"><img src="assets/ui/showcase-novamart.svg" width="100%" alt="NovaMart distributed e-commerce platform. 0 percent error rate, 182ms average latency, 326ms P95 latency and 5,250 plus concurrent requests. Java 17, Spring Boot 3, Redis and PostgreSQL."/></a>
+<a href="https://martnova.vercel.app/"><img src="assets/ui/project-note-novamart.svg" width="100%" alt="NovaMart distributed commerce project. Reliable checkout, payment verification and inventory consistency. Metrics: 0 percent error rate, 182ms average latency, 326ms P95 latency, 5,250 plus concurrent requests. Java 17, Spring Boot 3, Redis and PostgreSQL."/></a>
 
 <a href="https://martnova.vercel.app/">↗ LIVE DEMO</a> &nbsp; · &nbsp; <a href="https://github.com/dipanshubatra/nova-mart-ecommerce">↗ SOURCE CODE</a>
 
 <br/><br/>
 
-<a href="https://cron-vaul-frontend.vercel.app"><img src="assets/ui/showcase-cronvault.svg" width="100%" alt="CronVault multi-tenant distributed job scheduler. Exactly-once execution, 9 RBAC permissions, 60 second crash recovery and zero duplicate runs. Java 21, Spring Boot 3, Redis, Lua and MySQL."/></a>
+<a href="https://cron-vaul-frontend.vercel.app"><img src="assets/ui/project-note-cronvault.svg" width="100%" alt="CronVault multi-tenant distributed scheduler. Safe execution, tenant isolation and crash recovery. Exactly-once execution, 9 RBAC permissions, 60 second crash recovery and zero duplicate runs. Java 21, Spring Boot 3, Redis, Lua and MySQL."/></a>
 
-<a href="https://cron-vaul-frontend.vercel.app">↗ LIVE DEMO</a> &nbsp; · &nbsp; <span> SOURCE CODE PRIVATE </span>
+<a href="https://cron-vaul-frontend.vercel.app">↗ LIVE DEMO</a> &nbsp; · &nbsp; <span>SOURCE CODE PRIVATE</span>
 
 </div>
 

@@ -10,7 +10,7 @@ W, H = 1000, 440
 
 PROJECTS = [
     {
-        "file": "project-note4-novamart.svg", "num": "01", "name": "NOVAMART",
+        "file": "project-note5-novamart.svg", "num": "01", "name": "NOVAMART",
         "kind": "DISTRIBUTED COMMERCE", "accent": "#ff7eb6", "highlight": "#ffe14d",
         "tagline": "Payments should happen once. Full stop.",
         "description": "Reliable checkout, payment verification and inventory consistency.",
@@ -21,7 +21,7 @@ PROJECTS = [
         "alt": "NovaMart distributed commerce project. Reliable checkout, payment verification and inventory consistency. Metrics: 0 percent error rate, 182ms average latency, 326ms P95 latency, 5,250 plus concurrent requests. Java 17, Spring Boot 3, Redis and PostgreSQL."
     },
     {
-        "file": "project-note4-cronvault.svg", "num": "02", "name": "CRONVAULT",
+        "file": "project-note5-cronvault.svg", "num": "02", "name": "CRONVAULT",
         "kind": "DISTRIBUTED JOB ORCHESTRATION", "accent": "#b8f35b", "highlight": "#c4a7ff",
         "tagline": "If a worker crashes, the job still gets done.",
         "description": "Multi-tenant scheduling with safe execution and crash recovery.",
@@ -98,6 +98,54 @@ def effects(a, h):
             f'<path d="{route}" mask="url(#m)" fill="none" stroke="#17181c" stroke-width="2" stroke-dasharray="3 7" stroke-linecap="round" opacity=".55"/>{checks}</g>'
             f'<g transform="translate(835 76)">{bits}</g>'
             f'<g class="plane" opacity="0"><path d="M-15 -7 L17 0 L-15 8 L-7 1 Z" fill="#fffdf8" stroke="#17181c" stroke-width="2.2" stroke-linejoin="round"/></g>')
+
+def extras(a, h, name):
+    """Second motion layer: rocket, data packets, title shine, marker circle, margin doodles, sparkles."""
+    css, out = [], []
+    def kf(cls, frames, dur=14, ease="linear", origin=True, delay=0):
+        o = "transform-box:fill-box;transform-origin:center;" if origin else ""
+        css.append(f"@keyframes {cls}{{{frames}}}.{cls}{{{o}animation:{cls} {dur}s {ease} {delay}s infinite}}")
+    ink = 'fill="none" stroke="#17181c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"'
+    # data packets racing through the arrows
+    kf("live", "0%,55%{opacity:0}58%,100%{opacity:1}")
+    dots = ""
+    for i in range(3):
+        for j in range(2):
+            kf(f"pk{i}{j}", "0%{transform:translate(0,0);opacity:0}15%,85%{opacity:1}100%{transform:translate(42px,0);opacity:0}", 1.1, origin=False, delay=i*.35+j*.55)
+            dots += f'<circle class="pk{i}{j}" opacity="0" cx="{297+i*210}" cy="232" r="4.5" fill="{a}" stroke="#17181c" stroke-width="1.5"/>'
+    out.append(f'<g class="live">{dots}</g>')
+    # shine sweeping across the title
+    kf("shine", "0%,24%{transform:translateX(0)}34%,76%{transform:translateX(640px)}76.1%{transform:translateX(0)}86%,100%{transform:translateX(640px)}", origin=False)
+    out.append(f'<clipPath id="tc"><text x="139" y="130" font-family="Inter,Segoe UI,Helvetica,Arial,sans-serif" font-size="57" font-weight="900" letter-spacing="-2.7">{e(name)}</text></clipPath>'
+               f'<g clip-path="url(#tc)"><g class="shine"><path d="M70 70 h34 l-28 76 h-34 Z M116 70 h11 l-28 76 h-11 Z" fill="{h}"/></g></g>')
+    # hand-drawn circle around the last metric
+    kf("lasso", "0%,74%{stroke-dashoffset:100;opacity:0}74.2%{opacity:1}81%,100%{stroke-dashoffset:0;opacity:1}", origin=False)
+    css.append(".lasso{stroke-dasharray:100}")
+    out.append(f'<path class="lasso" pathLength="100" d="M650 284 C720 270 866 276 862 318 C858 364 700 366 646 350 C606 334 628 288 700 281" {ink}/>')
+    # rocket: pops in, idles with flickering flame, then launches up the page
+    kf("rocket", "0%,64%{opacity:0;transform:translate(0,60px) scale(0)}68%{opacity:1;transform:translate(0,-6px) scale(1.15)}70%,80%{opacity:1;transform:none}"
+                 "81%{transform:translate(-3px,2px)}82%{transform:translate(3px,4px)}83%{transform:translate(-2px,6px)}92%,100%{opacity:1;transform:translate(12px,-380px) rotate(8deg)}",
+       ease="ease-in", origin=False)
+    kf("flame", "0%,100%{transform:scale(1,1)}50%{transform:scale(.8,1.6)}", .28)
+    out.append(f'<g transform="translate(910 318)"><g class="rocket" opacity="0"><g class="flame"><path d="M-8 24 Q0 52 8 24 Z" fill="#ff9f1c" stroke="#17181c" stroke-width="2"/></g>'
+               f'<path d="M0 -34 C18 -16 16 10 10 24 H-10 C-16 10 -18 -16 0 -34 Z" fill="#fffdf8" stroke="#17181c" stroke-width="2.4"/>'
+               f'<path d="M-11 8 L-23 28 L-10 24 M11 8 L23 28 L10 24" fill="{a}" stroke="#17181c" stroke-width="2.2" stroke-linejoin="round"/>'
+               f'<circle cy="-8" r="7" fill="{h}" stroke="#17181c" stroke-width="2.2"/></g></g>')
+    # margin doodles draw themselves, then wiggle
+    doodles = ("M92 74 L80 96 H92 L82 118", "M86 160 c10 -12 24 4 10 12 c-18 10 -30 -18 -8 -26 c26 -8 36 32 8 40",
+               "M90 232 l5 12 13 1 -10 9 3 13 -11 -7 -11 7 3 -13 -10 -9 13 -1 Z", "M80 318 q10 -16 20 0 t-4 22 m-8 -8 l8 8 l9 -7")
+    for i, d in enumerate(doodles):
+        t = 14 + i * 12
+        kf(f"dd{i}", f"0%,{t}%{{stroke-dashoffset:100;opacity:0}}{t+.2}%{{opacity:1}}{t+6}%,100%{{stroke-dashoffset:0;opacity:1}}", origin=False)
+        kf(f"wg{i}", "0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}", 1.6 + i * .3, "ease-in-out")
+        css.append(f".dd{i}{{stroke-dasharray:100}}")
+        out.append(f'<g class="wg{i}"><path class="dd{i}" pathLength="100" d="{d}" {ink}/></g>')
+    # twinkling sparkles
+    for i, (x, y) in enumerate(((505, 66), (600, 140), (735, 118), (945, 190), (870, 268))):
+        kf(f"tw{i}", "0%,100%{opacity:0;transform:scale(.2) rotate(0deg)}50%{opacity:1;transform:scale(1) rotate(90deg)}", 1.8 + i * .35, "ease-in-out", delay=i*.4)
+        out.append(f'<g transform="translate({x} {y})"><path class="tw{i}" opacity="0" d="M0 -11 Q2 -2 11 0 Q2 2 0 11 Q-2 2 -11 0 Q-2 -2 0 -11 Z" fill="{(a, h)[i%2]}" stroke="#17181c" stroke-width="1.5"/></g>')
+    css.append("@media(prefers-reduced-motion:reduce){*{animation:none!important}}")
+    return f'<style>{"".join(css)}</style><g class="content">{"".join(out)}</g>'
 
 def build(p):
     a, h = p["accent"], p["highlight"]
@@ -176,6 +224,7 @@ def build(p):
 </g>
 <rect x="20" y="14" width="950" height="396" rx="15" fill="none" stroke="#17181c" stroke-width="2.8"/>
 {effects(a, h)}
+{extras(a, h, p["name"])}
 </g>
 </svg>'''
 

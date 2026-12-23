@@ -5,7 +5,7 @@ import html, math
 from gen_stack_sheet import ROWS, INK
 
 ROOT = Path(__file__).resolve().parents[1]
-X0, X1, GAP, STEP, SPEED = 172, 968, 26, 92, 46
+X0, X1, GAP, STEP, SPEED = 172, 968, 26, 92, 30
 
 
 def shape(kind, w, attrs):
@@ -34,12 +34,12 @@ def gear(x, y, color, turn):
 def build():
     css = ["text{font-family:'Fira Code','SFMono-Regular',Consolas,'DejaVu Sans Mono',monospace;fill:#17181c}",
            "@keyframes cw{to{transform:rotate(360deg)}}@keyframes ccw{to{transform:rotate(-360deg)}}"
-           ".cw{animation:cw 3s linear infinite}.ccw{animation:ccw 3s linear infinite}",
-           "@keyframes hop{0%,100%{transform:translateY(0) rotate(-2.5deg)}50%{transform:translateY(-6px) rotate(2.5deg)}}"
-           ".hop{transform-box:fill-box;transform-origin:center;animation:hop 1.8s ease-in-out infinite}",
-           f"@keyframes scan{{0%{{transform:translateX({X0-60}px)}}100%{{transform:translateX({X1+60}px)}}}}.scan{{animation:scan 5s ease-in-out infinite alternate}}",
-           "@keyframes wag{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(3deg)}}.wag{transform-box:fill-box;transform-origin:center;animation:wag 2.4s ease-in-out infinite}",
-           "@keyframes roll{to{stroke-dashoffset:-32}}.belt{animation:roll .7s linear infinite}.back{animation-direction:reverse}"]
+           ".cw{animation:cw 3.2s linear infinite}.ccw{animation:ccw 3.2s linear infinite}",
+           "@keyframes hop{0%,100%{transform:translateY(1px)}50%{transform:translateY(-3px)}}"
+           ".hop{transform-box:fill-box;transform-origin:center;animation:hop 4.2s cubic-bezier(.37,0,.63,1) infinite}",
+           f"@keyframes scan{{0%{{transform:translateX({X0-140}px);opacity:0}}12%,88%{{opacity:1}}100%{{transform:translateX({X1+40}px);opacity:0}}}}.scan{{animation:scan 7s cubic-bezier(.45,.05,.55,.95) infinite}}",
+           "@keyframes wag{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.2deg)}}.wag{transform-box:fill-box;transform-origin:center;animation:wag 5s cubic-bezier(.37,0,.63,1) infinite}",
+           "@keyframes roll{to{stroke-dashoffset:-32}}.belt{animation:roll 1.0667s linear infinite}.back{animation-direction:reverse}"]
     body = []
     for r, (label, color, items) in enumerate(ROWS):
         y = 52 + r * STEP
@@ -52,7 +52,7 @@ def build():
         while x < X1 + span:
             i = n % len(items)
             w = widths[i]
-            chips.append(f'<g transform="translate({x} {y})"><g class="hop" style="animation-delay:-{(n%7)*.26:.2f}s">'
+            chips.append(f'<g transform="translate({x} {y})"><g class="hop" style="animation-delay:-{(n%8)*.525:.3f}s">'
                          + shape(r, w, 'fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round"')
                          + shape(r, w, f'fill="{color}" stroke="{INK}" stroke-width="2.3" stroke-linejoin="round"')
                          + (f'<ellipse cx="{w/2}" cy="-16" rx="{w/2}" ry="8.5" fill="none" stroke="{INK}" stroke-width="2"/>' if r == 3 else "")
@@ -62,23 +62,22 @@ def build():
         belt = f"M{X0} {y+34}H{X1}"
         body.append(f'<path d="{belt}" stroke="{color}" stroke-width="8" stroke-linecap="round" opacity=".35"/>'
                     f'<path class="belt{" back" if right else ""}" d="{belt}" stroke="{color}" stroke-width="3" stroke-dasharray="10 6"/>'
-                    f'<g clip-path="url(#win)"><g class="m{r}">{"".join(chips)}</g></g>'
+                    f'<g mask="url(#win)"><g class="m{r}">{"".join(chips)}</g></g>'
                     + gear(X0, y + 34, color, "cw" if right else "ccw") + gear(X1, y + 34, color, "cw" if right else "ccw")
                     + f'<g class="wag" style="animation-delay:-{r*.4}s"><path d="M8 {y-17} H140 L132 {y-8} L140 {y+1} L132 {y+10} L140 {y+19} H8 L16 {y+10} L8 {y+1} L16 {y-8} Z" fill="{color}" stroke="#fff" stroke-width="7" paint-order="stroke"/>'
                     f'<text x="74" y="{y+6}" text-anchor="middle" font-size="12.5" font-weight="800" letter-spacing="1.6">{label}</text></g>')
     H = 52 + len(ROWS) * STEP + 8
     css.append("@media(prefers-reduced-motion:reduce){*{animation:none!important}}")
-    scan = (f'<g class="scan"><path d="M0 12V{H-52}" stroke="#ff7eb6" stroke-width="18" opacity=".18" stroke-linecap="round"/>'
-            f'<path d="M0 12V{H-52}" stroke="#ff7eb6" stroke-width="2.5" stroke-dasharray="8 8" stroke-linecap="round"/></g>')
+    scan = f'<g class="scan"><rect x="0" y="14" width="96" height="{H-66}" rx="48" fill="url(#beam)"/></g>'
     chai = (f'<g transform="translate(905 {H-22})"><g class="wag"><rect x="-84" y="-14" width="168" height="28" rx="5" fill="#ffe14d" stroke="#fff" stroke-width="6" paint-order="stroke"/>'
             f'<text y="4" text-anchor="middle" font-size="11.5" font-weight="800">+ chai, obviously</text></g></g>')
     alt = "Tech stack. " + " ".join(f"{l.title()}: {', '.join(i)}." for l, _, i in ROWS)
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="{H}" viewBox="0 0 1000 {H}" role="img" aria-label="{html.escape(alt)}">'
-            f'<style>{"".join(css)}</style><clipPath id="win"><rect x="{X0-12}" y="0" width="{X1-X0+24}" height="{H}"/></clipPath>'
+            f'<style>{"".join(css)}</style><defs><linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="{X0-10}" x2="{X1+10}" y1="0" y2="0"><stop offset="0" stop-color="#000"/><stop offset=".09" stop-color="#fff"/><stop offset=".91" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient><mask id="win" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="{H}"><rect x="{X0-10}" y="0" width="{X1-X0+20}" height="{H}" fill="url(#fade)"/></mask><linearGradient id="beam" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#ff7eb6" stop-opacity="0"/><stop offset=".5" stop-color="#ff7eb6" stop-opacity=".22"/><stop offset="1" stop-color="#ff7eb6" stop-opacity="0"/></linearGradient></defs>'
             f'{"".join(body)}{scan}{chai}</svg>')
 
 
 if __name__ == "__main__":
-    out = ROOT / "assets" / "ui" / "stack-belts.svg"
+    out = ROOT / "assets" / "ui" / "stack-belts2.svg"
     out.write_text(build(), encoding="utf-8")
     print(out.name, out.stat().st_size)

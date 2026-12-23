@@ -1,0 +1,84 @@
+#!/usr/bin/env python3
+"""Tech stack as a sticker factory: moving belts, gears and a scanner, on a transparent background."""
+from pathlib import Path
+import html, math
+from gen_stack_sheet import ROWS, INK
+
+ROOT = Path(__file__).resolve().parents[1]
+X0, X1, GAP, STEP, SPEED = 172, 968, 26, 92, 46
+
+
+def shape(kind, w, attrs):
+    """Sticker outline per category: burst, hexagon, pill, cylinder, ticket."""
+    if kind == 0:
+        n, pts = 36, []
+        for k in range(n):
+            a, r = k * math.tau / n, 1.0 if k % 2 == 0 else .88
+            pts.append(f"{w/2 + math.cos(a)*(w/2+9)*r:.1f},{math.sin(a)*27*r:.1f}")
+        return f'<polygon points="{" ".join(pts)}" {attrs}/>'
+    if kind == 1:
+        return f'<path d="M14 -20 H{w-14} L{w+4} 0 L{w-14} 20 H14 L-4 0 Z" {attrs}/>'
+    if kind == 2:
+        return f'<rect x="0" y="-19" width="{w}" height="38" rx="19" {attrs}/>'
+    if kind == 3:
+        return f'<path d="M0 -16 C0 -28 {w} -28 {w} -16 V16 C{w} 28 0 28 0 16 Z" {attrs}/>'
+    return f'<path d="M0 -20 H{w} V-7 A7 7 0 0 0 {w} 7 V20 H0 V7 A7 7 0 0 0 0 -7 Z" {attrs}/>'
+
+
+def gear(x, y, color, turn):
+    teeth = "".join(f'<rect x="-3.5" y="-17" width="7" height="8" rx="2" transform="rotate({k*45})" fill="{color}" stroke="{INK}" stroke-width="1.8"/>' for k in range(8))
+    return (f'<g transform="translate({x} {y})"><g class="{turn}">{teeth}<circle r="11" fill="{color}" stroke="{INK}" stroke-width="2"/>'
+            f'<circle r="3.5" fill="#fff" stroke="{INK}" stroke-width="1.8"/></g></g>')
+
+
+def build():
+    css = ["text{font-family:'Fira Code','SFMono-Regular',Consolas,'DejaVu Sans Mono',monospace;fill:#17181c}",
+           "@keyframes cw{to{transform:rotate(360deg)}}@keyframes ccw{to{transform:rotate(-360deg)}}"
+           ".cw{animation:cw 3s linear infinite}.ccw{animation:ccw 3s linear infinite}",
+           "@keyframes hop{0%,100%{transform:translateY(0) rotate(-2.5deg)}50%{transform:translateY(-6px) rotate(2.5deg)}}"
+           ".hop{transform-box:fill-box;transform-origin:center;animation:hop 1.8s ease-in-out infinite}",
+           f"@keyframes scan{{0%{{transform:translateX({X0-60}px)}}100%{{transform:translateX({X1+60}px)}}}}.scan{{animation:scan 5s ease-in-out infinite alternate}}",
+           "@keyframes wag{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(3deg)}}.wag{transform-box:fill-box;transform-origin:center;animation:wag 2.4s ease-in-out infinite}",
+           "@keyframes roll{to{stroke-dashoffset:-32}}.belt{animation:roll .7s linear infinite}.back{animation-direction:reverse}"]
+    body = []
+    for r, (label, color, items) in enumerate(ROWS):
+        y = 52 + r * STEP
+        widths = [round(len(t) * 7.9 + 40) for t in items]
+        span = sum(widths) + GAP * len(items)
+        right = r % 2 == 1
+        a, b = (-span, 0) if right else (0, -span)
+        css.append(f"@keyframes m{r}{{from{{transform:translateX({a}px)}}to{{transform:translateX({b}px)}}}}.m{r}{{animation:m{r} {span/SPEED:.1f}s linear infinite}}")
+        chips, x, n = [], X0 + 12, 0
+        while x < X1 + span:
+            i = n % len(items)
+            w = widths[i]
+            chips.append(f'<g transform="translate({x} {y})"><g class="hop" style="animation-delay:-{(n%7)*.26:.2f}s">'
+                         + shape(r, w, 'fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round"')
+                         + shape(r, w, f'fill="{color}" stroke="{INK}" stroke-width="2.3" stroke-linejoin="round"')
+                         + (f'<ellipse cx="{w/2}" cy="-16" rx="{w/2}" ry="8.5" fill="none" stroke="{INK}" stroke-width="2"/>' if r == 3 else "")
+                         + f'<text x="{w/2}" y="{7 if r == 3 else 5}" text-anchor="middle" font-size="13" font-weight="800">{html.escape(items[i])}</text></g></g>')
+            x += w + GAP
+            n += 1
+        belt = f"M{X0} {y+34}H{X1}"
+        body.append(f'<path d="{belt}" stroke="{color}" stroke-width="8" stroke-linecap="round" opacity=".35"/>'
+                    f'<path class="belt{" back" if right else ""}" d="{belt}" stroke="{color}" stroke-width="3" stroke-dasharray="10 6"/>'
+                    f'<g clip-path="url(#win)"><g class="m{r}">{"".join(chips)}</g></g>'
+                    + gear(X0, y + 34, color, "cw" if right else "ccw") + gear(X1, y + 34, color, "cw" if right else "ccw")
+                    + f'<g class="wag" style="animation-delay:-{r*.4}s"><path d="M8 {y-17} H140 L132 {y-8} L140 {y+1} L132 {y+10} L140 {y+19} H8 L16 {y+10} L8 {y+1} L16 {y-8} Z" fill="{color}" stroke="#fff" stroke-width="7" paint-order="stroke"/>'
+                    f'<text x="74" y="{y+6}" text-anchor="middle" font-size="12.5" font-weight="800" letter-spacing="1.6">{label}</text></g>')
+    H = 52 + len(ROWS) * STEP + 8
+    css.append("@media(prefers-reduced-motion:reduce){*{animation:none!important}}")
+    scan = (f'<g class="scan"><path d="M0 12V{H-52}" stroke="#ff7eb6" stroke-width="18" opacity=".18" stroke-linecap="round"/>'
+            f'<path d="M0 12V{H-52}" stroke="#ff7eb6" stroke-width="2.5" stroke-dasharray="8 8" stroke-linecap="round"/></g>')
+    chai = (f'<g transform="translate(905 {H-22})"><g class="wag"><rect x="-84" y="-14" width="168" height="28" rx="5" fill="#ffe14d" stroke="#fff" stroke-width="6" paint-order="stroke"/>'
+            f'<text y="4" text-anchor="middle" font-size="11.5" font-weight="800">+ chai, obviously</text></g></g>')
+    alt = "Tech stack. " + " ".join(f"{l.title()}: {', '.join(i)}." for l, _, i in ROWS)
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="{H}" viewBox="0 0 1000 {H}" role="img" aria-label="{html.escape(alt)}">'
+            f'<style>{"".join(css)}</style><clipPath id="win"><rect x="{X0-12}" y="0" width="{X1-X0+24}" height="{H}"/></clipPath>'
+            f'{"".join(body)}{scan}{chai}</svg>')
+
+
+if __name__ == "__main__":
+    out = ROOT / "assets" / "ui" / "stack-belts.svg"
+    out.write_text(build(), encoding="utf-8")
+    print(out.name, out.stat().st_size)

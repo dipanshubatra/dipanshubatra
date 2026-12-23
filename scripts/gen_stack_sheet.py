@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tech stack as one tidy notebook page, matching the project cards."""
+"""Tech stack as aligned die-cut stickers on a transparent background."""
 from pathlib import Path
 import html
 
@@ -26,7 +26,7 @@ def build():
 
     for r, (label, color, items) in enumerate(ROWS):
         anim(f"l{r}", t, "translate(-40px,0) rotate(-8deg)")
-        body.append(f'<g class="l{r}"><path d="M134 {y} H228 L222 {y+9} L228 {y+18} L222 {y+27} L228 {y+36} H134 L140 {y+27} L134 {y+18} L140 {y+9} Z" fill="{color}" stroke="{INK}" stroke-width="2"/>'
+        body.append(f'<g class="l{r}"><path d="M134 {y} H228 L222 {y+9} L228 {y+18} L222 {y+27} L228 {y+36} H134 L140 {y+27} L134 {y+18} L140 {y+9} Z" fill="{color}" stroke="#fff" stroke-width="6" paint-order="stroke"/>'
                     f'<text x="181" y="{y+23}" text-anchor="middle" font-size="11.5" font-weight="800" letter-spacing="1.4">{label}</text></g>')
         x = LEFT
         for i, item in enumerate(items):
@@ -34,9 +34,11 @@ def build():
             if x + w > RIGHT:
                 x, y = LEFT, y + 48
             anim(f"c{r}_{i}", t + 1.5 + i * 1.3, "translate(0,-24px) scale(.6)")
-            body.append(f'<g class="c{r}_{i}"><rect x="{x+4}" y="{y+4}" width="{w}" height="36" rx="9" fill="{color}"/>'
-                        f'<rect x="{x}" y="{y}" width="{w}" height="36" rx="9" fill="#fffdf8" stroke="{INK}" stroke-width="2.2"/>'
-                        f'<text x="{x+w/2}" y="{y+23}" text-anchor="middle" font-size="13" font-weight="700">{html.escape(item)}</text></g>')
+            body.append(f'<g class="c{r}_{i}"><g class="bob" style="animation-delay:-{(r*5+i*3)%11*.3:.1f}s">'
+                        f'<rect x="{x}" y="{y}" width="{w}" height="36" rx="18" fill="none" stroke="#fff" stroke-width="8"/>'
+                        f'<rect x="{x}" y="{y}" width="{w}" height="36" rx="18" fill="{color}" stroke="{INK}" stroke-width="2.2"/>'
+                        f'<path d="M{x+13} {y+8} q9 -3 20 -1" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".8"/>'
+                        f'<text x="{x+w/2}" y="{y+23}" text-anchor="middle" font-size="13" font-weight="800">{html.escape(item)}</text></g></g>')
             x += w + GAP
         y += 62
         t += 9
@@ -49,22 +51,17 @@ def build():
                 f'<text x="850" y="{y+17}" text-anchor="middle" font-size="11.5" font-weight="800">+ chai, obviously</text></g></g>')
     css.append("@keyframes sweep{0%,62%{stroke-dashoffset:100;opacity:0}62.2%{opacity:1}76%,93%{stroke-dashoffset:0;opacity:1}98%,100%{stroke-dashoffset:0;opacity:0}}"
                ".sweep{stroke-dasharray:100;animation:sweep 14s linear infinite}@media(prefers-reduced-motion:reduce){*{animation:none!important}}")
+    css.append("@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}.bob{animation:bob 3.2s ease-in-out infinite}")
     lines = "".join(f"M20 {v}H970 " for v in range(58, H - 40, 36))
     holes = "".join(f'<circle cx="55" cy="{v}" r="7" fill="{INK}"/>' for v in range(80, H - 60, 46))
     alt = "Tech stack. " + " ".join(f"{l.title()}: {', '.join(i)}." for l, _, i in ROWS)
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="{H}" viewBox="0 0 1000 {H}" role="img" aria-label="{html.escape(alt)}">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="880" height="{H-60}" viewBox="100 60 880 {H-60}" role="img" aria-label="{html.escape(alt)}">
 <style>{"".join(css)}</style>
-<rect x="30" y="24" width="950" height="{H-34}" rx="15" fill="#c4a7ff"/>
-<rect x="20" y="14" width="950" height="{H-34}" rx="15" fill="#f7f3e9" stroke="{INK}" stroke-width="2.8"/>
-<path d="{lines}" stroke="#b8c6dc" opacity=".45"/><path d="M112 14V{H-20}" stroke="#ed8585" stroke-width="1.5" opacity=".6"/>{holes}
-<g transform="rotate(-2 223 30)"><path d="M139 12H311L307 39H143Z" fill="#ffe14d"/><text x="225" y="30" text-anchor="middle" font-size="10.5" font-weight="800" letter-spacing="1.8">TOOLBOX / STACK</text></g>
-<text x="940" y="46" text-anchor="end" font-size="10.5" letter-spacing="1.4" opacity=".65">FIELD NOTES  /  ENGINEERING</text>
-{"".join(rules)}{"".join(body)}
-<path class="sweep" pathLength="100" d="M134 {H-40} q60 -8 120 0 t120 0 t120 0 t120 0 t120 0" fill="none" stroke="#ff7eb6" stroke-width="3.5" stroke-linecap="round"/>
+{"".join(body)}
 </svg>'''
 
 
 if __name__ == "__main__":
-    out = ROOT / "assets" / "ui" / "stack-sheet.svg"
+    out = ROOT / "assets" / "ui" / "stack-clear.svg"
     out.write_text(build(), encoding="utf-8")
     print(out.name, out.stat().st_size)

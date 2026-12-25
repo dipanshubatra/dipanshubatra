@@ -23,7 +23,7 @@ def extras(top, cursor_y):
     css.append("@keyframes sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}.sway{animation:sway 4s ease-in-out infinite}"
                "@keyframes bobby{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-6px) rotate(4deg)}}.bobby{animation:bobby 2.6s ease-in-out infinite}"
                "@keyframes glide{0%,100%{transform:translate(0,0)}25%{transform:translate(9px,-6px)}50%{transform:translate(-6px,4px)}75%{transform:translate(4px,8px)}}.glide{animation:glide 5s ease-in-out infinite}"
-               "@keyframes swing{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(2deg)}}.swing{transform-box:fill-box;transform-origin:top center;animation:swing 4.5s ease-in-out infinite}"
+               "@keyframes swing{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1deg)}}.swing{transform-box:fill-box;transform-origin:top center;animation:swing 4.5s ease-in-out infinite}"
                "@keyframes rise{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(-34px)}}.rise{animation:rise 3.6s ease-out infinite}")
     desk = top + 164
     # table top
@@ -37,8 +37,8 @@ def extras(top, cursor_y):
     # mouse on a pad
     out.append(box(830, desk - 60, 56, 60, "#c4a7ff", 10, 2.6) + f'<g transform="translate(858 {desk-32})"><g class="glide">{box(-13, -19, 26, 38, "#fffdf8", 13, 2.6)}<path d="M0 -19V-2 M-13 -2H13" fill="none" {ink}/>{box(-3, -14, 6, 9, "#ff7eb6", 3, 1.6)}</g></g>')
     # sticky notes pinned in the empty part of the screen
-    for i, (x, y, color, lines, tilt) in enumerate(((640, 274, "#ffe14d", ("git push", "origin main"), -4), (796, 272, "#ff7eb6", ("ship it,", "then sleep"), 4))):
-        out.append(f'<g transform="rotate({tilt} {x+65} {y})"><g class="swing" style="animation-delay:-{i*1.7}s">{box(x, y, 130, 52, color, 4, 2.2)}<circle cx="{x+65}" cy="{y}" r="6" fill="#8fb0ff" {ink}/>'
+    for i, (x, y, color, lines, tilt) in enumerate(((640, 266, "#ffe14d", ("git push", "origin main"), -4), (796, 265, "#ff7eb6", ("ship it,", "then sleep"), 4))):
+        out.append(f'<g transform="rotate({tilt} {x+65} {y})"><g class="swing" style="animation-delay:-{i*1.7}s">{box(x, y, 130, 50, color, 4, 2.2)}<circle cx="{x+65}" cy="{y}" r="6" fill="#8fb0ff" {ink}/>'
                    + label(x + 65, y + 24, lines[0], 12) + label(x + 65, y + 41, lines[1], 12) + '</g></g>')
     # terminal line that keeps typing next to the prompt
     cmds = ("mvn clean verify", "docker compose up -d", "git push origin main")
@@ -52,7 +52,7 @@ def extras(top, cursor_y):
         out.append(f'<clipPath id="cmd{i}"><rect x="94" y="{cursor_y-4}" width="0" height="28"><animate attributeName="width" dur="{total}s" repeatCount="indefinite" '
                    f'values="{";".join(f"{v:.0f}" for v in vals)}" keyTimes="{";".join(f"{k:.4f}" for k in keys)}" calcMode="discrete" id="d{i}"/></rect></clipPath>')
         css.append(f"@keyframes show{i}{{0%{{opacity:0}}{a*100+.1:.2f}%,{(a+.96/len(cmds))*100:.2f}%{{opacity:1}}{(a+.97/len(cmds))*100:.2f}%,100%{{opacity:0}}}}.show{i}{{opacity:0;animation:show{i} {total}s linear infinite}}")
-        typed = "".join(f'<tspan opacity="0">{html.escape(ch)}<animate attributeName="opacity" dur="{total}s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;{a + (j+1)*.055/len(cmds)*(20/len(c)):.4f};{a + .96/len(cmds):.4f}"/></tspan>' for j, ch in enumerate(c))
+        typed = "".join(f'<tspan opacity="0">{html.escape(ch)}<animate attributeName="opacity" dur="{total}s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;{a + (j+1)*.027/len(cmds)*(20/len(c)):.4f};{a + .96/len(cmds):.4f}"/></tspan>' for j, ch in enumerate(c))
         out.append(f'<text x="96" y="{cursor_y+13}" font-size="13" font-weight="700" fill="#6b6e78">{typed}</text>')
     # little symbols rising from the keyboard
     for i, (x, sym) in enumerate(((235, "{ }"), (385, "</>"), (615, "( )"), (765, "=>"))):
@@ -60,9 +60,49 @@ def extras(top, cursor_y):
     return "".join(css), "".join(out)
 
 
+def keystrokes():
+    """When each key goes down, matching the letters appearing in the terminal."""
+    cmds = ("mvn clean verify", "docker compose up -d", "git push origin main")
+    total, hits = len(cmds) * 3.6, {}
+    rows = ("qwertyuiop-", "asdfghjkl", "zxcvbnm")
+    for i, c in enumerate(cmds):
+        for j, ch in enumerate(c):
+            at = (i / len(cmds) + (j + 1) * .027 / len(cmds) * (20 / len(c))) * total
+            key = "space" if ch == " " else next((r, k.index(ch)) for r, k in enumerate(rows) if ch in k)
+            hits.setdefault(key, []).append(at)
+    return hits, total
+
+
+def press(times, total):
+    """A crisp key press at each time, synced to the same clock as the text."""
+    keys, vals = [0.0], ["0 0"]
+    for t in times:
+        for dt, v in ((-.04, "0 0"), (.02, "0 4"), (.13, "0 0")):
+            keys.append(max(keys[-1] + .0001, (t + dt) / total)); vals.append(v)
+    keys.append(1.0); vals.append("0 0")
+    return (f'<animateTransform attributeName="transform" type="translate" dur="{total}s" repeatCount="indefinite" '
+            f'values="{";".join(vals)}" keyTimes="{";".join(f"{k:.4f}" for k in keys)}"/>')
+
+
+def polish(screen_bottom, cursor_y):
+    """Screen glint, success ticks, status light."""
+    css, out = [], []
+    css.append("@keyframes glint{0%,62%{transform:translateX(0)}88%,100%{transform:translateX(1300px)}}.glint{animation:glint 6s cubic-bezier(.45,0,.55,1) infinite}"
+               "@keyframes led{0%,100%{opacity:1}50%{opacity:.25}}.led{animation:led 1.8s ease-in-out infinite}")
+    out.append(f'<clipPath id="scr"><rect x="38" y="32" width="924" height="{screen_bottom-36}" rx="14"/></clipPath>'
+               f'<g clip-path="url(#scr)" style="pointer-events:none"><g class="glint"><path d="M-170 32 h60 l-90 {screen_bottom} h-60 Z M-90 32 h18 l-90 {screen_bottom} h-18 Z" fill="#fff" opacity=".24"/></g></g>')
+    total = 10.8
+    for i, text in enumerate(("BUILD SUCCESS", "containers up", "pushed to main")):
+        a, b = (i + .68) / 3, (i + .96) / 3
+        out.append(f'<g opacity="0"><animate attributeName="opacity" dur="{total}s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;{a:.4f};{b:.4f}"/>'
+                   + box(310, cursor_y - 3, 190, 24, "#b8f35b", 12, 2) + label(405, cursor_y + 14, "\u2713 " + text, 12) + '</g>')
+    out.append(f'<circle class="led" cx="936" cy="56" r="6" fill="#3ddc84" stroke="{INK}" stroke-width="2"/>')
+    return "".join(css), "".join(out)
+
+
 def build():
     css = ["text{font-family:'Fira Code','SFMono-Regular',Consolas,'DejaVu Sans Mono',monospace}",
-           "@keyframes lift{0%,7%,100%{transform:none}3%{transform:translateY(-5px)}}",
+           "@keyframes lift{0%,16%,100%{transform:none}8%{transform:translateY(-6px)}}",
            "@keyframes tap{0%,8%,100%{transform:none}3%{transform:translateY(4px)}}",
            "@keyframes blink{50%{opacity:0}}.cursor{animation:blink .9s steps(1) infinite}"]
     body, y, n = [], 108, 0
@@ -73,7 +113,7 @@ def build():
             w = round(len(item) * 7.8 + 22)
             if x + w > 948:
                 x, y = 196, y + 44
-            body.append(f'<g style="animation:lift 7s ease-in-out {n*.22:.2f}s infinite">' + box(x + 3, y + 3, w, 34, color, 9, 0)
+            body.append(f'<g style="animation:lift 6s cubic-bezier(.37,0,.63,1) {(n)*.13+ROWS.index((tag,color,items))*.35:.2f}s infinite">' + box(x + 3, y + 3, w, 34, color, 9, 0)
                         + box(x, y, w, 34, "#fffdf8", 9, 2) + label(x + w / 2, y + 22, item, 13, 700) + '</g>')
             x += w + 11
             n += 1
@@ -93,14 +133,15 @@ def build():
     top = base + 54
     deck = [box(180, top, 640, 148, "#8fb0ff", 18, 3)]
     colors = [r[1] for r in ROWS]
+    hits, total = keystrokes()
     for row, (count, offset) in enumerate(((13, 0), (12, 20), (11, 40))):
         for i in range(count):
             x, ky = 200 + offset + i * 46, top + 14 + row * 33
             k = row * 13 + i
-            delay = (k * 17 % 37) * .12
             cap = colors[(i + row) % 5] if (k % 7 == 0) else "#fffdf8"
-            deck.append(box(x, ky + 4, 40, 25, INK, 6, 0) + f'<g style="animation:tap 4.4s linear {delay:.2f}s infinite">' + box(x, ky, 40, 25, cap, 6, 2) + '</g>')
-    deck.append(box(350, top + 117, 300, 20, INK, 6, 0) + '<g style="animation:tap 1.9s linear infinite">' + box(350, top + 113, 300, 20, "#ff7eb6", 6, 2) + '</g>')
+            move = press(hits[(row, i)], total) if (row, i) in hits else ""
+            deck.append(box(x, ky + 4, 40, 25, INK, 6, 0) + '<g>' + move + box(x, ky, 40, 25, cap, 6, 2) + '</g>')
+    deck.append(box(350, top + 117, 300, 20, INK, 6, 0) + '<g>' + press(hits["space"], total) + box(350, top + 113, 300, 20, "#ff7eb6", 6, 2) + '</g>')
 
     my = top + 92
     glass = f"M868 {my-46} H928 L919 {my+44} Q918 {my+52} 908 {my+52} H888 Q878 {my+52} 877 {my+44} Z"
@@ -110,13 +151,15 @@ def build():
     H = top + 190
     more_css, more = extras(top, y)
     css.append(more_css)
+    fx_css, fx = polish(screen_bottom, y)
+    css.append(fx_css)
     css.append("@media(prefers-reduced-motion:reduce){*{animation:none!important}}")
     alt = "Tech stack. " + " ".join(f"{t.title()}: {', '.join(i)}." for t, _, i in ROWS)
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{html.escape(alt)}">'
-            f'<style>{"".join(css)}</style>{stand}{monitor}{"".join(body)}{"".join(deck)}<g transform="translate(42 {top+164-my-52})">{milk}</g>{more}</svg>')
+            f'<style>{"".join(css)}</style>{stand}{monitor}{"".join(body)}{"".join(deck)}<g transform="translate(42 {top+164-my-52})">{milk}</g>{more}{fx}</svg>')
 
 
 if __name__ == "__main__":
-    out = ROOT / "assets" / "ui" / "stack-desk2.svg"
+    out = ROOT / "assets" / "ui" / "stack-desk3.svg"
     out.write_text(build(), encoding="utf-8")
     print(out.name, out.stat().st_size)

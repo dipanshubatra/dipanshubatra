@@ -66,7 +66,7 @@
 <img src="assets/ui/hd-stack.svg" width="100%" alt="Tech Stack"/>
 <br/>
 
-<img src="assets/ui/stack-metro2.svg" width="100%" alt="Tech stack sticker wall. Core: Java 17/21, Spring Boot 3, Spring Security, Hibernate/JPA, REST APIs. Security: JWT rotation, OAuth2, RBAC, Bucket4j rate limiting. Systems: Distributed Systems, Circuit Breakers, Async Processing, Resilience4j, HikariCP. Data: PostgreSQL, MySQL, Redis distributed locks. Tools: Docker, GitHub Actions, Maven, JUnit 5, JMeter, Postman, Cashfree, Cloudinary, React."/>
+<img src="assets/ui/stack-metro3.svg" width="100%" alt="Tech stack sticker wall. Core: Java 17/21, Spring Boot 3, Spring Security, Hibernate/JPA, REST APIs. Security: JWT rotation, OAuth2, RBAC, Bucket4j rate limiting. Systems: Distributed Systems, Circuit Breakers, Async Processing, Resilience4j, HikariCP. Data: PostgreSQL, MySQL, Redis distributed locks. Tools: Docker, GitHub Actions, Maven, JUnit 5, JMeter, Postman, Cashfree, Cloudinary, React."/>
 
 <br/><br/>
 

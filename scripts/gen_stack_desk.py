@@ -2,6 +2,7 @@
 """Tech stack on a desk: everything on screen from the first frame, keyboard typing below."""
 from pathlib import Path
 import html
+import math
 from gen_stack_sheet import ROWS, INK
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -100,6 +101,60 @@ def polish(screen_bottom, cursor_y):
     return "".join(css), "".join(out)
 
 
+SKY = 96
+
+
+def story(top):
+    """Each terminal command causes something to happen on the desk (same 10.8 s clock)."""
+    total, out = 10.8, []
+    ink = f'stroke="{INK}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"'
+    css = ("@keyframes tail{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(16deg)}}.tail{animation:tail 2.8s ease-in-out infinite}"
+           "@keyframes purr{0%,100%{transform:scale(1,1)}50%{transform:scale(1.02,1.07)}}.purr{animation:purr 3s ease-in-out infinite}"
+           "@keyframes zz{0%{opacity:0;transform:translate(0,0) scale(.6)}30%{opacity:1}100%{opacity:0;transform:translate(26px,-40px) scale(1.2)}}.zz{animation:zz 3s ease-out infinite}")
+
+    def smil(attr, values, times, kind=None):
+        tag = "animateTransform" if kind else "animate"
+        extra = f'type="{kind}" ' if kind else ""
+        return f'<{tag} attributeName="{attr}" {extra}dur="{total}s" repeatCount="indefinite" values="{values}" keyTimes="{times}"/>'
+
+    def shown(a, b, inner):
+        return f'<g opacity="0">{smil("opacity", "0;0;1;1;0;0", f"0;{a-.005:.3f};{a:.3f};{b:.3f};{b+.008:.3f};1")}{inner}</g>'
+
+    # sleeping cat on top of the monitor
+    out.append(f'<g transform="translate(170 14)"><g transform="translate(-42 -8)"><g class="tail"><path d="M0 0 C-22 2 -26 20 -14 38" fill="none" stroke="{INK}" stroke-width="13" stroke-linecap="round"/><path d="M0 0 C-22 2 -26 20 -14 38" fill="none" stroke="#ff9f1c" stroke-width="8" stroke-linecap="round"/></g></g>'
+               f'<g class="purr" style="transform-origin:0px 0px"><path d="M-46 0 C-46 -44 30 -46 36 0 Z" fill="#ff9f1c" {ink}/><path d="M-22 -30 q6 10 2 18 M-6 -33 q7 11 3 20" fill="none" {ink}/></g>'
+               f'<path d="M18 -26 L20 -48 L34 -36 L46 -36 L60 -48 L62 -26 C70 -8 58 2 40 2 C22 2 10 -8 18 -26Z" fill="#ff9f1c" {ink}/>'
+               f'<path d="M26 -20 q5 5 10 0 M46 -20 q5 5 10 0 M37 -10 q4 4 8 0" fill="none" {ink}/></g>')
+    for i in range(3):
+        out.append(f'<g transform="translate(236 -34)"><text class="zz" opacity="0" style="animation-delay:{i}s" font-size="17" font-weight="900" fill="#8fb0ff" stroke="{INK}" stroke-width="3.5" paint-order="stroke">z</text></g>')
+    # build success: confetti burst
+    bits = ""
+    for i in range(22):
+        a = math.pi * (1.05 + .9 * i / 21)
+        d = 70 + (i % 4) * 22
+        dx, dy = math.cos(a) * d * 2.1, math.sin(a) * d * .75
+        bits += (f'<g>{smil("transform", f"0 0;0 0;{dx:.0f} {dy:.0f};{dx*1.1:.0f} {dy+36:.0f};0 0", "0;0.227;0.275;0.33;1", "translate")}'
+                 + (box(-5, -4, 11, 8, ROWS[i % 5][1], 2, 1.6) if i % 2 else f'<circle r="5.5" fill="{ROWS[i%5][1]}" stroke="{INK}" stroke-width="1.6"/>') + '</g>')
+    out.append(shown(.227, .32, f'<g transform="translate(500 8)">{bits}</g>'))
+    # docker up: containers drop and stack on the monitor
+    for i, (x, y, color) in enumerate(((760, -18, "#8fb0ff"), (824, -18, "#b8f35b"), (792, -50, "#ff7eb6"))):
+        a = .56 + i * .022
+        ribs = "".join(f'<path d="M{8+k*11} 6V26" stroke="{INK}" stroke-width="2"/>' for k in range(5))
+        move = smil("transform", "0 -90;0 -90;0 5;0 0;0 0", f"0;{a:.3f};{a+.03:.3f};{a+.045:.3f};1", "translate")
+        out.append(shown(a, .69, f'<g transform="translate({x} {y})"><g>{move}{box(0, 0, 60, 32, color, 4, 2.4)}{ribs}</g></g>'))
+    # git push: a rocket lifts off the monitor
+    lift = smil("transform", "0 0;0 0;-3 0;3 -2;0 -8;0 -190;0 -190", "0;0.893;0.903;0.913;0.925;0.99;1", "translate")
+    puffs = "".join(f'<circle cx="{x}" cy="6" r="{r}" fill="#fffdf8" {ink}/>' for x, r in ((-30, 9), (-14, 13), (14, 13), (30, 9)))
+    rocket = (puffs + f'<g transform="translate(0 -30)"><g>{lift}<path d="M-8 22 Q0 52 8 22Z" fill="#ff9f1c" {ink}/>'
+              f'<path d="M0 -40 C20 -20 18 8 11 24 H-11 C-18 8 -20 -20 0 -40Z" fill="#fffdf8" {ink}/><path d="M-12 6 L-25 28 L-11 24 M12 6 L25 28 L11 24" fill="#ff7eb6" {ink}/>'
+              f'<circle cy="-12" r="8" fill="#8fb0ff" {ink}/></g></g>')
+    out.append(shown(.893, .985, f'<g transform="translate(640 8)">{rocket}</g>'))
+    # the rubber duck comments on each step
+    for a, b, text in ((.04, .21, "read the logs!"), (.37, .54, "works here?"), (.71, .88, "push it!")):
+        out.append(shown(a, b, f'<path d="M126 {top+30} L134 {top+48} L146 {top+30}" fill="#fffdf8" {ink}/>{box(40, top, 134, 32, "#fffdf8", 14, 2.4)}{label(107, top+21, text, 12)}'))
+    return css, "".join(out)
+
+
 def build():
     css = ["text{font-family:'Fira Code','SFMono-Regular',Consolas,'DejaVu Sans Mono',monospace}",
            "@keyframes lift{0%,16%,100%{transform:none}8%{transform:translateY(-6px)}}",
@@ -148,7 +203,9 @@ def build():
     milk = (f'<path d="{glass}" fill="#dff1ff" stroke="#fff" stroke-width="9" paint-order="stroke"/><path d="{glass}" fill="#dff1ff" stroke="{INK}" stroke-width="2.6" stroke-linejoin="round"/>'
             f'<path d="M872 {my-26} Q885 {my-33} 898 {my-26} T924 {my-26} L917 {my+42} Q916 {my+48} 908 {my+48} H888 Q880 {my+48} 879 {my+42} Z" fill="#fffef6"/>')
 
-    H = top + 190
+    H = top + 190 + SKY
+    story_css, scenes = story(top)
+    css.append(story_css)
     more_css, more = extras(top, y)
     css.append(more_css)
     fx_css, fx = polish(screen_bottom, y)
@@ -156,10 +213,10 @@ def build():
     css.append("@media(prefers-reduced-motion:reduce){*{animation:none!important}}")
     alt = "Tech stack. " + " ".join(f"{t.title()}: {', '.join(i)}." for t, _, i in ROWS)
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{html.escape(alt)}">'
-            f'<style>{"".join(css)}</style>{stand}{monitor}{"".join(body)}{"".join(deck)}<g transform="translate(42 {top+164-my-52})">{milk}</g>{more}{fx}</svg>')
+            f'<style>{"".join(css)}</style><g transform="translate(0 {SKY})">{stand}{monitor}{"".join(body)}{"".join(deck)}<g transform="translate(42 {top+164-my-52})">{milk}</g>{more}{fx}{scenes}</g></svg>')
 
 
 if __name__ == "__main__":
-    out = ROOT / "assets" / "ui" / "stack-desk3.svg"
+    out = ROOT / "assets" / "ui" / "stack-desk4.svg"
     out.write_text(build(), encoding="utf-8")
     print(out.name, out.stat().st_size)

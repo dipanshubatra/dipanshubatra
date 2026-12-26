@@ -94,7 +94,7 @@
 
 <div align="center">
 
-<img src="assets/ui/dev-console.svg" width="100%" alt="Open source and GitHub analytics: commits, pull requests, repositories, languages, LeetCode, MedTrack and MailGenie contributions."/>
+<img src="assets/ui/dev-console2.svg" width="100%" alt="Open source and GitHub analytics: commits, pull requests, repositories, languages, LeetCode, MedTrack and MailGenie contributions."/>
 
 <a href="https://github.com/kRamu81/MedTrack_Application"><img src="assets/ui/oss-btn-medtrack.svg" height="34" alt="MedTrack repo"/></a>
 <a href="https://github.com/Nicode2707/MailGenie"><img src="assets/ui/oss-btn-mailgenie.svg" height="34" alt="MailGenie repo"/></a>

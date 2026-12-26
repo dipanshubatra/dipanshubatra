@@ -28,7 +28,7 @@
 
 <br/><br/>
 
-<img src="assets/ui/ecsoc-quest.svg" width="100%" alt="Elite Coders Summer of Code 2026: Global Rank 4, Tier 1 Developer. Full badge progression from Contributor through Levels 2 to 5 to Master, 6 of 6 badges unlocked."/>
+<img src="assets/ui/ecsoc-climb.svg" width="100%" alt="Elite Coders Summer of Code 2026: Global Rank 4, Tier 1 Developer. Full badge progression from Contributor through Levels 2 to 5 to Master, 6 of 6 badges unlocked."/>
 
 <br/><br/>
 

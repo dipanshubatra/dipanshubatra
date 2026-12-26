@@ -25,7 +25,6 @@
 
 <br/>
 
-<img src="assets/ui/about-focus.svg" width="100%" alt="About me: B.Tech CSE student at JMIT Radaur, CGPA 7.9. I build secure, scalable Java / Spring Boot systems: exactly-once execution, concurrency, auth, caching and payments, all load-tested."/>
 
 <br/><br/>
 

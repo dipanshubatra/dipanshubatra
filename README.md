@@ -92,37 +92,13 @@
 
 <br/><br/>
 
-<img src="assets/ui/hd-oss.svg" width="100%" alt="Open Source"/>
-<br/>
-
 <div align="center">
 
-<img src="assets/ui/oss-graph.svg" width="100%" alt="Git graph of open-source contributions: MedTrack branch with 94 commits, MailGenie branch with 24 commits, and 16+ other repos in the Java and Spring ecosystem, all merging into main."/>
+<img src="assets/ui/dev-console.svg" width="100%" alt="Open source and GitHub analytics: commits, pull requests, repositories, languages, LeetCode, MedTrack and MailGenie contributions."/>
 
-<a href="https://github.com/kRamu81/MedTrack_Application"><img src="assets/ui/oss-btn-medtrack.svg" height="50" alt="MedTrack repo"/></a>
-<a href="https://github.com/Nicode2707/MailGenie"><img src="assets/ui/oss-btn-mailgenie.svg" height="50" alt="MailGenie repo"/></a>
-<a href="https://github.com/dipanshubatra"><img src="assets/ui/oss-btn-all.svg" height="50" alt="All my repos"/></a>
-
-</div>
-
-<br/><br/>
-
-<img src="assets/ui/hd-stats.svg" width="100%" alt="GitHub Analytics"/>
-<br/>
-
-<div align="center">
-
-<img src="assets/ui/an-nums.svg" width="100%" alt="Big numbers: total commits, pull requests, public repos and contributions"/>
-<img src="assets/ui/an-lang.svg" width="100%" alt="Top languages by public repo: Java, Python, CSS, HTML, JavaScript"/>
-<img src="assets/ui/an-streak.svg" width="100%" alt="Longest contribution streak, shown as a grid of days, with the current streak"/>
-<img src="assets/ui/an-leet.svg" width="100%" alt="LeetCode: problems solved, easy, medium and hard counts, and contest rating"/>
-<img src="assets/ui/an-snake-head.svg" width="100%" alt="Contribution graph"/>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/dipanshubatra/dipanshubatra/output/github-contribution-grid-snake-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/dipanshubatra/dipanshubatra/output/github-contribution-grid-snake.svg">
-  <img alt="contribution snake" src="https://raw.githubusercontent.com/dipanshubatra/dipanshubatra/output/github-contribution-grid-snake-dark.svg" width="100%">
-</picture>
+<a href="https://github.com/kRamu81/MedTrack_Application"><img src="assets/ui/oss-btn-medtrack.svg" height="34" alt="MedTrack repo"/></a>
+<a href="https://github.com/Nicode2707/MailGenie"><img src="assets/ui/oss-btn-mailgenie.svg" height="34" alt="MailGenie repo"/></a>
+<a href="https://github.com/dipanshubatra"><img src="assets/ui/oss-btn-all.svg" height="34" alt="All my repos"/></a>
 
 </div>
 
@@ -143,5 +119,5 @@
 <!--
 Keywords: Java Developer, Backend Engineer, Spring Boot Developer, REST API, System Design, Distributed Systems,
 Multi-Tenancy, Docker, Redis, PostgreSQL, MySQL, JWT, OAuth2, RBAC, Rate Limiting, Circuit Breakers, JMeter,
-Data Structures, Algorithms, Open Source, ECSoC 2026, Hackathon Winner, Backend Intern
+Data Structures, Algorithms, Open Source, ECSoC 2026, Hackathon Winner
 -->

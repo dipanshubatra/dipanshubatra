@@ -127,9 +127,14 @@ def piece_snake_head():
     b.append(f'<path class="ar" pathLength="100" stroke-dasharray="100" stroke-dashoffset="0" d="M880 98 C890 112 870 122 846 124 M856 114 L844 124 L858 130" fill="none" stroke="{GREY}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>')
     return wrap_svg(k, W, H, b)
 
+def refresh_console():
+    import gen_dev_console
+    gen_dev_console.main()
+
 if __name__ == "__main__":
     stats, langs, streak, leet = s0.load()
     out = {"an-nums.svg": piece_nums(stats, streak), "an-lang.svg": piece_lang(langs), "an-streak.svg": piece_streak(streak),
            "an-leet.svg": piece_leet(leet), "an-snake-head.svg": piece_snake_head()}
     for nm, sv in out.items():
         (D / nm).write_text(sv, encoding="utf-8"); print("wrote", nm, len(sv) // 1024 or 1, "KB")
+    refresh_console()

@@ -91,10 +91,10 @@ def build():
     alt = ("About me: B.Tech CSE student at JMIT Radaur, CGPA 7.9, 2025 to 2029. I build secure, scalable Java / Spring Boot systems and care about "
            "exactly-once execution, concurrency, auth, caching and payments, all load-tested before I call them done.")
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="470" viewBox="0 0 1000 470" role="img" aria-label="{alt}">'
-            f'<style>{css}</style>{badge()}{head}{title}{tiles}{proof}</svg>')
+            f'<style>{css}</style><g transform="translate(-165 0)">{head}{title}{tiles}{proof}</g></svg>')
 
 
 if __name__ == "__main__":
-    out = ROOT / "assets" / "ui" / "about-badge.svg"
+    out = ROOT / "assets" / "ui" / "about-focus.svg"
     out.write_text(build(), encoding="utf-8")
     print(out.name, out.stat().st_size)

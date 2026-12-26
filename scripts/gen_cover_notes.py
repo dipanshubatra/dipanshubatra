@@ -72,7 +72,6 @@ def hero():
     b.append(f'<path class="sq" pathLength="100" stroke-dasharray="100" stroke-dashoffset="0" d="M140 214 Q158 207 176 214 T212 214 T248 214 T284 214 T320 214 T356 214 T392 214" fill="none" stroke="{PINK}" stroke-width="4" stroke-linecap="round"/>')
     b.append(sticker(262, 248, 248, 38, "ecsoc ’26 · global rank 4", PINK, -2, "s1", 14))
     b.append(sticker(500, 248, 200, 38, "7× hackathon winner", YEL, 2, "s2", 14))
-    b.append(sticker(758, 248, 252, 38, "backend intern @ enginow", ORG, -1.5, "s3", 14))
     # star doodle + tape
     b.append('<g transform="translate(905 84)"><g class="st"><path d="M0 -34 L10 -11 L35 -10 L15 6 L22 31 L0 17 L-22 31 L-15 6 L-35 -10 L-10 -11 Z" fill="%s" stroke="%s" stroke-width="3.5" stroke-linejoin="round"/></g></g>' % (YEL, INK))
     b.append(f'<g transform="rotate(7 880 14)"><rect x="838" y="0" width="84" height="26" fill="{LAV}" fill-opacity=".85"/></g>')

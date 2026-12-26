@@ -1,6 +1,6 @@
 <div align="center">
   
-<img src="assets/ui/hero-note.svg" width="100%" alt="Dipanshu Batra · Backend Engineer · Java &amp; Spring Boot · Distributed Systems"/>
+<img src="assets/ui/hero-note2.svg" width="100%" alt="Dipanshu Batra · Backend Engineer · Java &amp; Spring Boot · Distributed Systems"/>
 
 <br/>
 
@@ -17,7 +17,7 @@
 <img src="assets/ui/hd-about.svg" width="100%" alt="About Me"/>
 <br/>
 
-<img src="assets/ui/terminal-note.svg" width="100%" alt="Terminal: whoami, cat now.txt, ls achievements, echo STATUS"/>
+<img src="assets/ui/terminal-note2.svg" width="100%" alt="Terminal: whoami, cat now.txt, ls achievements, echo STATUS"/>
 
 <br/>
 
@@ -25,7 +25,7 @@
 
 <br/>
 
-<img src="assets/ui/about-note.svg" width="100%" alt="B.Tech CSE student at JMIT Radaur (CGPA 7.9) and Backend Developer Intern at Enginow. I build secure, scalable Java / Spring Boot systems and care about the hard parts: exactly-once execution, concurrency, auth, caching and payments, all load-tested before I call them done."/>
+<img src="assets/ui/about-badge.svg" width="100%" alt="About me: B.Tech CSE student at JMIT Radaur, CGPA 7.9. I build secure, scalable Java / Spring Boot systems: exactly-once execution, concurrency, auth, caching and payments, all load-tested."/>
 
 <br/><br/>
 
@@ -86,7 +86,6 @@
 <img src="assets/ui/note-2.svg" width="100%" alt="Hackathon streak, 7 national-level wins"/>
 <img src="assets/ui/note-3.svg" width="100%" alt="Open source contributions: MedTrack, MailGenie and 5 other repos"/>
 <img src="assets/ui/note-4.svg" width="100%" alt="ECSoC ’26 Global Rank 4, Tier 1 Developer"/>
-<img src="assets/ui/note-5.svg" width="100%" alt="Backend Intern at Enginow, Java 17 and Spring Boot 3, current"/>
 <img src="assets/ui/note-6.svg" width="100%" alt="Next: open to Backend and SDE internships"/>
 
 </div>

@@ -67,7 +67,7 @@ def terminal():
     script = [("$ whoami", "p", .6, 1.0),
               ("dipanshu_batra | backend engineer | java · spring boot · distributed systems", "o", 1.9, 2.0),
               ("$ cat now.txt", "p", 4.4, .9),
-              ("Backend Developer Intern @ Enginow · building CronVault, a multi-tenant job scheduler", "o", 5.5, 2.2),
+              ("building CronVault, a multi-tenant job scheduler", "o", 5.5, 2.2),
               ("$ ls ./achievements", "p", 8.4, 1.1),
               ("ecsoc-global-rank-4/  7x-hackathon-winner/  16k-linkedin/  16+-open-source-projects/", "o", 9.7, 2.1),
               ("$ echo $STATUS", "p", 12.6, 1.0),
@@ -176,7 +176,7 @@ def paragraph():
     W, T, SZ, LH = 1000, 16.0, 21, 46
     BAR = None
     lines = [
-        [("B.Tech CSE", BLUE), ("student", None), ("at", None), ("JMIT Radaur", None), ("(CGPA 7.9)", "oval:" + PINK), ("and", None), ("Backend Developer Intern at Enginow.", ORG)],
+        [("B.Tech CSE", BLUE), ("student", None), ("at", None), ("JMIT Radaur", None), ("(CGPA 7.9).", "oval:" + PINK)],
         [("I build", None), ("secure, scalable Java / Spring Boot systems", LIME), ("and care about the hard parts:", None)],
         [("exactly-once execution,", YEL), ("concurrency, auth, caching and payments,", None)],
         [("all", None), ("load-tested", "wave:" + PINK), ("before I call them done.", None)],

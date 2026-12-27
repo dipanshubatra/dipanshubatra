@@ -69,7 +69,7 @@
 <img src="assets/ui/hd-wins.svg" width="100%" alt="Achievements"/>
 <br/>
 
-<img src="assets/ui/wins-shelf.svg" width="100%" alt="Trophy shelf. Winner: TechFrontier 2025 (IIIT Delhi, 500+ teams), Hackastra (NIT Durgapur), Mukand Utsav 2K26 (national-level), HackOrbit 2K26 (national-level), Ideathon 2K26 (JMIT Radaur), Shark Tank (pitch competition). Finalist: ByteVerse hackathon. ECSoC 2026: Global Rank 4, Tier 1."/>
+<img src="assets/ui/win-tickets.svg" width="100%" alt="Trophy shelf. Winner: TechFrontier 2025 (IIIT Delhi, 500+ teams), Hackastra (NIT Durgapur), Mukand Utsav 2K26 (national-level), HackOrbit 2K26 (national-level), Ideathon 2K26 (JMIT Radaur), Shark Tank (pitch competition). Finalist: ByteVerse hackathon. ECSoC 2026: Global Rank 4, Tier 1."/>
 
 <br/><br/>
 

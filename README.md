@@ -21,7 +21,7 @@
 
 <br/>
 
-<img src="assets/ui/highlights-note.svg" width="100%" alt="Selected highlights: 7 hackathon wins, ECSoC 26 global rank 4, 16K+ LinkedIn followers, 16+ open-source projects"/>
+<img src="assets/ui/trophy-room.svg" width="100%" alt="Selected highlights: 7 hackathon wins, ECSoC 26 global rank 4, 16K+ LinkedIn followers, 16+ open-source projects"/>
 
 <br/>
 

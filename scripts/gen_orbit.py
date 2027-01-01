@@ -1,85 +1,66 @@
 #!/usr/bin/env python3
-"""Open source and GitHub analytics as a small galaxy. Reads the same cached stats, so it refreshes nightly."""
-import sys, math, html
-from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+"""Compact mission control; nightly cached analytics."""
+import html
 import gen_analytics_sheet as data
 from gen_ecsoc_quest import UI, INK, CREAM, PINK, YEL, LIME, box, text
-
-BLUE, PUR, ORG = "#8fb0ff", "#c4a7ff", "#ffb266"
-L = f'stroke="{INK}" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"'
-CX, CY, RX, RY, T = 300, 268, 226, 178, 24
-
-
-def disc(r, color):
-    return (f'<circle r="{r}" fill="{color}" stroke="#fff" stroke-width="10" paint-order="stroke"/><circle r="{r}" fill="{color}" {L}/>'
-            f'<path d="M{-r*.68:.0f} {-r*.28:.0f}A{r*.74:.0f} {r*.74:.0f} 0 0 1 {-r*.12:.0f} {-r*.73:.0f}" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".75"/>')
-
-
+BLUE,PUR="#8fb0ff","#c4a7ff"
 def build():
-    stats, langs, streak, leet = data.load()
-    css = ["text{font-family:'Fira Code','SFMono-Regular',Consolas,'DejaVu Sans Mono',monospace;fill:#17181c}",
-           "@keyframes spin{to{transform:rotate(360deg)}}.spin{animation:spin 30s linear infinite}",
-           "@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}.pulse{animation:pulse 3s ease-in-out infinite}",
-           "@keyframes dash{to{stroke-dashoffset:-40}}.orb{animation:dash 2s linear infinite}",
-           "@keyframes tw{0%,100%{opacity:.15;transform:scale(.4)}50%{opacity:1;transform:scale(1)}}.tw{transform-box:fill-box;transform-origin:center;animation:tw 2.2s ease-in-out infinite}",
-           "@keyframes seg{from{stroke-dasharray:0 100}}@keyframes fill{from{transform:scaleY(0)}}",
-           "@keyframes hover{0%,100%{transform:translateY(2px)}50%{transform:translateY(-7px)}}.hover{animation:hover 2.6s ease-in-out infinite}",
-           "@keyframes flame{50%{transform:scaleY(1.7)}}.flame{transform-box:fill-box;transform-origin:center top;animation:flame .25s linear infinite}"]
-    path = f"M{CX} {CY-RY}a{RX} {RY} 0 1 1 -.1 0Z"
-    out = [box(310, 10, 380, 46, INK, 23) + text(500, 40, "★ THE CODE GALAXY ★", 17, extra='style="fill:#ffe14d"')]
-    # the sun: every contribution
-    rays = "".join(f'<path d="M-9-94L0-116 9-94Z" transform="rotate({k*30})" fill="{ORG}" {L}/>' for k in range(12))
-    out.append(f'<path class="orb" d="{path}" fill="none" stroke="#8b8f98" stroke-width="2.5" stroke-dasharray="4 16" stroke-linecap="round"/>')
-    out.append(f'<g transform="translate({CX} {CY})"><g class="spin">{rays}</g><g class="pulse">{disc(86, YEL)}{text(0, 6, streak["total"], 38)}{text(0, 32, "contributions", 12.5)}</g></g>')
-    # planets riding one orbit, a third of a turn apart
-    for i, (num, label, color) in enumerate(((stats["Commits (all time)"], "commits", PINK), (stats["Pull requests"], "pull requests", BLUE), (stats["Public repos"], "public repos", LIME))):
-        out.append(f'<g>{disc(58, color)}{text(0, 4, num, 25)}{text(0, 24, label, 9.5)}<animateMotion path="{path}" dur="{T}s" begin="-{i*T/3:.2f}s" repeatCount="indefinite"/></g>')
-    # LeetCode ring
-    parts = []
-    for key, color, name in (("easy", LIME, "easy"), ("medium", YEL, "medium"), ("hard", PINK, "hard")):
-        parts.append((int(leet[key].split("/")[0].strip().replace(",", "")), color, name))
-    total, run = sum(p[0] for p in parts), 0.0
-    out.append(box(590, 78, 390, 194, CREAM, 22) + text(612, 106, "LEETCODE", 13, 900, "start", 'letter-spacing="2"'))
-    ring = f'<circle r="60" fill="none" stroke="{INK}" stroke-width="29"/>'
-    for i, (n, color, name) in enumerate(parts):
-        share = n / total * 100
-        ring += (f'<circle r="60" pathLength="100" fill="none" stroke="{color}" stroke-width="23" stroke-dasharray="{share:.2f} {100-share:.2f}" stroke-dashoffset="{-run:.2f}" '
-                 f'style="animation:seg 1.4s {i*.35:.2f}s ease-out backwards"/>')
-        run += share
-        y = 140 + i * 30
-        out.append(f'<rect x="782" y="{y-13}" width="16" height="16" rx="5" fill="{color}" {L}/>' + text(808, y, f"{name} {n}", 13.5, 800, "start"))
-    out.append(f'<g transform="translate(692 188)"><g transform="rotate(-90)">{ring}</g>{text(0, 4, leet["total"], 30)}{text(0, 22, "solved", 10.5)}</g>')
-    out.append(text(782, 238, f"rating {leet['rating']} · peak {leet['peak']}", 10.5, 700, "start"))
-    # languages as fuel tanks
-    out.append(box(590, 292, 390, 176, CREAM, 22) + text(612, 320, "FUEL MIX", 13, 900, "start", 'letter-spacing="2"'))
-    top = max(v for _, v in langs)
-    for i, ((name, v), color) in enumerate(zip(langs, (YEL, BLUE, PINK, LIME, PUR))):
-        x, h = 614 + i * 72, max(14, 86 * v / top)
-        short = "JS" if name == "JavaScript" else name[:6]
-        out.append(box(x, 336, 54, 90, "#eef0f4", 12, False) + f'<rect x="{x+4}" y="{422-h:.0f}" width="46" height="{h:.0f}" rx="9" fill="{color}" {L} style="transform-origin:0 422px;animation:fill 1.2s {i*.15:.2f}s cubic-bezier(.2,.9,.3,1.2) backwards"/>'
-                   + text(x + 27, 442, short, 10.5) + text(x + 27, 458, f"{v:.0f}%", 10.5, 700))
-    # open source rockets
-    for i, (name, count, color) in enumerate((("MedTrack", "94 commits", PINK), ("MailGenie", "24 commits", YEL), ("Java / Spring", "16+ repos", LIME))):
-        x = 180 + i * 320
-        rocket = (f'<path class="flame" d="M-52-9Q-86 0-52 9Z" fill="#ff9f1c" {L}/><path d="M-42-18L-58-30-26-20ZM-42 18L-58 30-26 20Z" fill="{PUR}" {L}/>')
-        out.append(f'<g transform="translate({x} 540)"><g class="hover" style="animation-delay:-{i*.8}s">{rocket}'
-                   f'<path d="M-50-25H70Q128 0 70 25H-50Q-58 0-50-25Z" fill="{color}" stroke="#fff" stroke-width="9" paint-order="stroke"/><path d="M-50-25H70Q128 0 70 25H-50Q-58 0-50-25Z" fill="{color}" {L}/>'
-                   f'<circle cx="84" r="9" fill="{CREAM}" {L}/>' + text(16, -2, name, 13) + text(16, 15, count, 10.5, 700) + '</g></g>')
-    for i, (x, y) in enumerate(((36, 70), (556, 90), (40, 470), (566, 300), (530, 478), (200, 38), (820, 36), (974, 520), (330, 500), (660, 500))):
-        out.append(f'<g transform="translate({x} {y})"><path class="tw" style="animation-delay:-{i*.31:.2f}s" d="M0-10Q2-2 10 0Q2 2 0 10Q-2 2-10 0Q-2-2 0-10Z" fill="{(YEL, PINK, LIME, BLUE)[i%4]}" stroke="{INK}" stroke-width="1.4"/></g>')
-    css.append("@media(prefers-reduced-motion:reduce){*{animation:none!important}}")
-    alt = (f"Open source and GitHub: {streak['total']} contributions, {stats['Commits (all time)']} commits, {stats['Pull requests']} pull requests, {stats['Public repos']} public repos. "
-           f"LeetCode {leet['total']} solved. MedTrack 94 commits, MailGenie 24 commits, 16+ Java and Spring repos.")
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="580" viewBox="0 0 1000 580" role="img" aria-label="{html.escape(alt)}">'
-            f'<style>{"".join(css)}</style>{"".join(out)}</svg>')
-
-
+    stats,langs,streak,leet=data.load()
+    o=[]
+    def label(x,y,s,n=14,w=700,a="middle",extra=""):
+        return text(x,y,html.escape(str(s)),n,w,a,extra)
+    def panel(x,y,w,h,c=CREAM,r=18):
+        return box(x,y,w,h,c,r,False)
+    o.append(panel(12,12,976,416,CREAM,25))
+    o.append(panel(24,24,952,48,INK,14))
+    o.append(label(44,55,"✦  CODE GALAXY / MISSION CONTROL",19,900,"start",'style="fill:#fffdf8"'))
+    o.append('<circle cx="805" cy="48" r="6" fill="#b8f35b" class="blink"/>')
+    o.append(label(820,53,"SYSTEM ONLINE",12,800,"start",'style="fill:#b8f35b"'))
+    # orbital radar, fixed metrics
+    o.append(panel(24,84,452,240,"#e9e5fa"))
+    o.append(label(42,109,"01 / GITHUB TELEMETRY",13,900,"start"))
+    o.append('<g transform="translate(146 218)"><circle r="83" fill="#d9d2f4" stroke="#a59ac8" stroke-width="1.5"/><circle r="72" fill="none" stroke="#8d82b4" stroke-dasharray="3 7"/><circle r="60" fill="#ffe14d" stroke="#17181c" stroke-width="2.8"/><g class="spin"><circle cy="-76" r="6" fill="#ff7eb6" stroke="#17181c" stroke-width="2"/><path d="M0 -83 A83 83 0 0 1 83 0" fill="none" stroke="#8d82b4" stroke-width="3" stroke-linecap="round"/></g></g>')
+    o.append(label(146,218,streak["total"],29,900)+label(146,239,"contributions",11))
+    for i,(key,name,c) in enumerate((("Commits (all time)","COMMITS",PINK),("Pull requests","PULL REQUESTS",BLUE),("Public repos","PUBLIC REPOS",LIME))):
+        y=122+i*63
+        o.append(panel(250,y,210,53,c,12))
+        o.append(label(264,y+22,name,11,800,"start")+label(445,y+36,stats[key],25,900,"end"))
+    # right console
+    o.append(panel(488,84,488,240,"#f5f1eb"))
+    o.append(label(506,109,"02 / CODING & LANGUAGE SIGNALS",13,900,"start"))
+    o.append(label(510,137,"LEETCODE",11,900,"start"))
+    o.append(label(510,173,leet["total"],32,900,"start")+label(510,190,"problems solved",11,700,"start"))
+    parts=[(int(leet[k].split("/")[0].strip().replace(",","")),c,k) for k,c in (("easy",LIME),("medium",YEL),("hard",PINK))]
+    total=max(1,sum(n for n,_,_ in parts))
+    x=650
+    for n,c,k in parts:
+        w=306*n/total
+        o.append(f'<rect x="{x}" y="130" width="{w}" height="12" fill="{c}" stroke="#17181c" stroke-width="1"/>')
+        x+=w
+    for i,(n,c,k) in enumerate(parts):
+        x=650+i*102
+        o.append(f'<circle cx="{x+5}" cy="161" r="4" fill="{c}" stroke="#17181c"/>')
+        o.append(label(x+14,165,f"{k} {n}",11,700,"start"))
+    o.append(label(650,188,f"Rating {leet['rating']}  /  Peak {leet['peak']}",11,700,"start"))
+    o.append('<path d="M506 202H958" stroke="#b7b0a9" stroke-dasharray="4 5"/>')
+    o.append(label(510,222,"LANGUAGE FUEL MIX",11,900,"start"))
+    for i,((name,v),c) in enumerate(zip(langs,(YEL,BLUE,PINK,LIME,PUR))):
+        x=510+i*90
+        o.append(panel(x,234,78,68,"#fffdf8",9))
+        o.append(label(x+39,250,name if name!="JavaScript" else "JS",10))
+        o.append(f'<rect x="{x+9}" y="259" width="60" height="9" rx="4" fill="#e4e0db"/><rect x="{x+9}" y="259" width="{max(0,min(60,v*.6))}" height="9" rx="4" fill="{c}"/>')
+        o.append(label(x+39,289,f"{v:.0f}%",15,900))
+    # docking bay
+    o.append(label(30,346,"03 / OPEN SOURCE DOCKING BAY",12,900,"start"))
+    for i,(name,count,c) in enumerate((("MedTrack","94 commits",PINK),("MailGenie","24 commits",YEL),("Java / Spring","16+ repos",LIME))):
+        x=24+i*320
+        o.append(panel(x,356,312,60,c,13))
+        o.append(f'<g transform="translate({x+32} 386)"><g class="float" style="animation-delay:-{i*.6}s"><path d="M-10 8L-17 15L-5 12M10 8L17 15L5 12" fill="#8fb0ff" stroke="#17181c" stroke-width="2"/><path d="M0 -19Q17 -3 7 12H-7Q-17 -3 0 -19Z" fill="#fffdf8" stroke="#17181c" stroke-width="2"/><circle cy="-4" r="4" fill="#8fb0ff" stroke="#17181c"/><path d="M-4 14L0 22L4 14" fill="#ff9f1c"/></g></g>')
+        o.append(label(x+59,380,name,17,900,"start")+label(x+59,399,count,12,700,"start"))
+        o.append(label(x+293,390,"↗",20,900,"end"))
+    css="""text{font-family:'Fira Code',Consolas,'DejaVu Sans Mono',monospace;fill:#17181c}.spin{animation:spin 12s linear infinite}.blink{animation:blink 2s ease-in-out infinite}.float{animation:float 3s ease-in-out infinite}@keyframes spin{to{transform:rotate(360deg)}}@keyframes blink{50%{opacity:.45}}@keyframes float{50%{transform:translateY(-3px)}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}"""
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="440" viewBox="0 0 1000 440" role="img" aria-label="GitHub, LeetCode and open source analytics"><style>'+css+'</style>'+''.join(o)+'</svg>'
 def main():
-    out = UI / "code-galaxy.svg"
-    out.write_text(build(), encoding="utf-8")
-    print(out.name, out.stat().st_size)
-
-
-if __name__ == "__main__":
+    (UI/"code-galaxy.svg").write_text(build(),encoding="utf-8")
+if __name__=="__main__":
     main()

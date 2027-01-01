@@ -73,7 +73,7 @@
 
 <br/><br/>
 
-<img src="assets/ui/road-trip.svg" width="100%" alt="Journey: B.Tech CSE at JMIT Radaur, 7 hackathon wins, open source with MedTrack and MailGenie, ECSoC 26 global rank 4, open to backend and SDE internships."/>
+<img src="assets/ui/road-trip2.svg" width="100%" alt="Journey: B.Tech CSE at JMIT Radaur, 7 hackathon wins, open source with MedTrack and MailGenie, ECSoC 26 global rank 4, open to backend and SDE internships."/>
 <br/>
 
 <div align="center">

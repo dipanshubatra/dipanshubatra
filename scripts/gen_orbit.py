@@ -36,5 +36,5 @@ def build():
     css="text{font-family:'Fira Code',Consolas,monospace;fill:#17181c}.product{animation:float 3s ease-in-out infinite}.coin{animation:coin 4s ease-in-out infinite}@keyframes float{50%{transform:translateY(-3px)}}@keyframes coin{0%,100%{transform:translateY(-12px) rotate(-15deg)}50%{transform:translateY(8px) rotate(15deg)}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}"
     return '<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="460" viewBox="0 0 1000 460" role="img" aria-label="Developer vending machine: GitHub and coding statistics"><style>'+css+'</style>'+''.join(o)+'</svg>'
 def main():
-    (UI/"code-galaxy.svg").write_text(build(),encoding="utf-8")
+    (UI/"dev-vending-machine.svg").write_text(build(),encoding="utf-8")
 if __name__=="__main__":main()

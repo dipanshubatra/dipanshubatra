@@ -73,16 +73,11 @@
 
 <br/><br/>
 
-<img src="assets/ui/hd-journey.svg" width="100%" alt="Journey"/>
+<img src="assets/ui/road-trip.svg" width="100%" alt="Journey: B.Tech CSE at JMIT Radaur, 7 hackathon wins, open source with MedTrack and MailGenie, ECSoC 26 global rank 4, open to backend and SDE internships."/>
 <br/>
 
 <div align="center">
 
-<img src="assets/ui/note-1.svg" width="100%" alt="B.Tech CSE at JMIT Radaur, 2025–2029, CGPA 7.9"/>
-<img src="assets/ui/note-2.svg" width="100%" alt="Hackathon streak, 7 national-level wins"/>
-<img src="assets/ui/note-3.svg" width="100%" alt="Open source contributions: MedTrack, MailGenie and 5 other repos"/>
-<img src="assets/ui/note-4.svg" width="100%" alt="ECSoC ’26 Global Rank 4, Tier 1 Developer"/>
-<img src="assets/ui/note-6.svg" width="100%" alt="Next: open to Backend and SDE internships"/>
 
 </div>
 

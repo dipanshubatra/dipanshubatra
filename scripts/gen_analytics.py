@@ -128,8 +128,8 @@ def piece_snake_head():
     return wrap_svg(k, W, H, b)
 
 def refresh_console():
-    import gen_dev_console
-    gen_dev_console.main()
+    import gen_orbit
+    gen_orbit.main()
 
 if __name__ == "__main__":
     stats, langs, streak, leet = s0.load()
